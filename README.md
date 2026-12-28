@@ -82,3 +82,7 @@ If you are in a relationship where someone is monitoring you without your agreem
 * [CONTRIBUTING.md](CONTRIBUTING.md): project rules and how to run the tests.
 * [SECURITY.md](SECURITY.md): report vulnerabilities privately.
 * License: **AGPL-3.0**, see [LICENSE](LICENSE). If you run a modified version as a network service, you must offer its source to the users of that service.
+
+## Credits
+
+Designed and directed by Nickydicky8. Code written together with [Claude](https://claude.ai) (Anthropic).
