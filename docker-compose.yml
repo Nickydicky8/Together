@@ -1,0 +1,19 @@
+# Together server. Put it behind HTTPS (Cloudflare Tunnel, Tailscale Serve, or a reverse proxy).
+# The port is published on loopback only, so nothing on your network can reach it directly.
+services:
+  together-server:
+    build: ./server
+    container_name: together-server
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8099:8080"     # host port 8099 -> container 8080 (change 8099 if it clashes with something)
+    environment:
+      TOGETHER_COOKIE_SECURE: "1"   # set to "0" only if you must use plain http on a trusted LAN
+      # Behind a Cloudflare Tunnel, take the visitor's real address from CF-Connecting-IP so the login
+      # rate limit is per visitor. Safe ONLY if the tunnel is the sole way to reach the port. Otherwise set to "0".
+      TOGETHER_TRUST_CF_IP: "1"
+      # TOGETHER_SCREENSHOT_DAYS: "7"   # how long Android screenshots are kept
+    volumes:
+      - together-data:/data           # database, session key, screenshots: back this up
+volumes:
+  together-data:

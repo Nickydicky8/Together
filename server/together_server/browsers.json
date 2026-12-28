@@ -1,0 +1,13 @@
+{
+  "chrome":    {"label": "Google Chrome",    "exes": ["chrome.exe"]},
+  "edge":      {"label": "Microsoft Edge",   "exes": ["msedge.exe", "msedge_proxy.exe"]},
+  "firefox":   {"label": "Mozilla Firefox",  "exes": ["firefox.exe"]},
+  "brave":     {"label": "Brave",            "exes": ["brave.exe"]},
+  "opera":     {"label": "Opera",            "exes": ["opera.exe"]},
+  "vivaldi":   {"label": "Vivaldi",          "exes": ["vivaldi.exe"]},
+  "chromium":  {"label": "Chromium",         "exes": ["chromium.exe"]},
+  "librewolf": {"label": "LibreWolf",        "exes": ["librewolf.exe"]},
+  "waterfox":  {"label": "Waterfox",         "exes": ["waterfox.exe"]},
+  "floorp":    {"label": "Floorp",           "exes": ["floorp.exe"]},
+  "duckduckgo":{"label": "DuckDuckGo",       "exes": ["duckduckgo.exe"]}
+}

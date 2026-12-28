@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Together</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div id="demoBanner" class="demo-banner" hidden>
+    <span><strong>Demo mode</strong> — everything here is pretend. Nothing is sent to any computer.</span>
+    <button id="exitDemo" class="sm">Exit demo</button>
+  </div>
+  <header class="top">
+    <div class="brand"><span class="logo">◐</span> Together</div>
+    <div id="who" class="who" hidden>
+      <span id="whoName"></span>
+      <button id="pwBtn" class="ghost sm">Password</button>
+      <button id="logoutBtn" class="ghost sm">Sign out</button>
+    </div>
+  </header>
+
+  <main id="app">
+    <section id="loginView" class="card narrow" hidden>
+      <h1>Sign in</h1>
+      <form id="loginForm" autocomplete="on">
+        <label id="userLabel" hidden>Username <input name="username" autocomplete="username"></label>
+        <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+        <p id="loginErr" class="err" role="alert"></p>
+        <button class="primary" type="submit">Sign in</button>
+      </form>
+      <div class="or"><span>or</span></div>
+      <button id="demoBtn" class="secondary wide" type="button">👀 Try the demo</button>
+      <p class="muted sm center">See how it works with pretend devices. Nothing is changed.</p>
+    </section>
+
+    <section id="dashView" hidden>
+      <div id="devices"></div>
+      <div id="pwCard" class="card" hidden>
+        <h2>Change password</h2>
+        <form id="pwForm" autocomplete="off">
+          <label>Current password <input name="old" type="password" autocomplete="current-password" required></label>
+          <label>New password (12+ characters) <input name="new" type="password" autocomplete="new-password" minlength="12" required></label>
+          <label>Type the new password again <input name="new2" type="password" autocomplete="new-password" minlength="12" required></label>
+          <p id="pwErr" class="err" role="alert"></p>
+          <button class="primary" type="submit">Change password</button>
+          <button class="secondary" type="button" id="pwCancel">Cancel</button>
+        </form>
+      </div>
+      <div id="empty" class="card" hidden>
+        <h2>No devices yet</h2>
+        <p class="muted">Add your first Windows PC to get started.</p>
+      </div>
+      <div class="card">
+        <h2>Add a device</h2>
+        <p class="muted">Generate a one-time code, then run the enroll command on the Windows PC (as Administrator).</p>
+        <button id="codeBtn" class="secondary">Generate enrollment code</button>
+        <div id="codeOut" hidden>
+          <div class="code" id="codeVal"></div>
+          <p class="muted sm">Valid for 15 minutes, works once.</p>
+          <pre id="codeCmd"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
