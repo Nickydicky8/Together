@@ -1,0 +1,3 @@
+<resources>
+    <string name="accessibility_description">Lets Together take a screenshot of this phone when its controller has turned screenshots or live view on. It does not read what is on screen, and it does not see passwords or what you type. Everything it sends is listed inside the Together app.</string>
+</resources>
